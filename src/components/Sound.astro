@@ -1,0 +1,59 @@
+<button
+  id="sound"
+  aria-label="Website sound effects"
+  aria-pressed="false"
+  title="Toggle sound effects"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+  >
+    <path d="M2 8v4M6 4v12M10 1v18M14 5v10M18 8v4" />
+  </svg>
+  <span>Sound off</span>
+</button>
+<script>
+  import "../lib/sound";
+</script>
+<style>
+  #sound {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: none;
+    font-size: 12px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  #sound[aria-pressed="true"] {
+    color: var(--accent);
+  }
+  #sound[aria-pressed="false"] svg {
+    opacity: 0.55;
+    transform: scaleY(0.45);
+  }
+  #sound svg {
+    transition: transform 0.3s;
+  }
+  @media (max-width: 1000px) {
+    #sound span {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    :global(header) {
+      gap: 4px;
+    }
+    #sound {
+      padding: 6px;
+    }
+    :global(#mode button) {
+      padding: 8px 9px;
+    }
+  }
+</style>

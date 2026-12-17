@@ -1,0 +1,101 @@
+---
+import "@fontsource/oswald/latin-700.css";
+import "@fontsource/space-grotesk/latin-500.css";
+const curve =
+  "M30 335 C180 335 145 110 255 110 S340 270 465 270 S610 48 780 48";
+---
+
+<div class="gridStory">
+  <div class="cover">
+    <div
+      class="portrait"
+      role="img"
+      aria-label="Kunal with an interactive helmet effect"
+    >
+      <canvas width="768" height="1024"></canvas>
+    </div>
+    <div class="byline">
+      <em>■ &nbsp; EDITOR_01</em>
+      <h1>KUNAL</h1>Video editor
+      <br />
+      YouTube strategist
+      <br />
+      <br />+ Agra, India
+    </div>
+    <aside>
+      <em>01 / COMPOSITION</em>
+      <br />
+      Portrait.fx
+      <br />{" "}
+      <button id="visor" aria-pressed="false">
+        Reveal mask +
+      </button>
+      <hr />
+      <em>02 / CHANNELS</em>
+      <br />
+      Screen Explain TV
+      <br />
+      Prime Flix TV
+    </aside>
+    <a class="down" href="#workflow">
+      ↓ &nbsp; Scroll to edit
+    </a>
+    <span class="spec">24 FPS &nbsp; / &nbsp; 16:9</span>
+  </div>
+  <div id="workflow">
+    <div class="graph">
+      <div>
+        <em>01 — 04 / SPEED GRAPH</em>
+        <h2>
+          Behind
+          <br />
+          the cut
+        </h2>
+        <p>From the first idea to the audience retention curve.</p>
+      </div>
+      <svg
+        viewBox="0 0 820 400"
+        aria-label="Research, edit, publish and review"
+      >
+        <path d={curve} stroke="#334146" fill="none" stroke-width="4" />
+        <path
+          id="speed"
+          d={curve}
+          stroke="#02d2e3"
+          fill="none"
+          stroke-width="4"
+          pathLength="1"
+        />
+        {["Research", "Edit", "Publish", "Review"].map((v, i) => (
+          <g
+            transform={
+              "translate(" +
+              [30, 255, 465, 780][i] +
+              " " +
+              [335, 110, 270, 48][i] +
+              ")"
+            }
+          >
+            <rect
+              x="-7"
+              y="-7"
+              width="14"
+              height="14"
+              transform="rotate(45)"
+              fill="white"
+            />
+            <text
+              y="42"
+              text-anchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
+              fill="white"
+              font-size="21"
+            >
+              {v}
+            </text>
+          </g>
+        ))}
+        <circle id="needle" r="10" fill="#02d2e3" />
+      </svg>
+    </div>
+  </div>
+</div>

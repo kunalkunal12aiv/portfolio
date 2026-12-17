@@ -1,0 +1,519 @@
+---
+const metrics = [
+  {
+    label: "Views gained",
+    total: "5,719,098",
+    max: 1100000,
+    values: [
+      890000, 710000, 670000, 710000, 645184, 470000, 560000, 610000, 660000,
+    ],
+  },
+  {
+    label: "Subscribers gained",
+    total: "6,600",
+    max: 1400,
+    values: [1200, 800, 800, 900, 800, 500, 600, 500, 500],
+  },
+  {
+    label: "Videos published",
+    total: "2,059",
+    max: 328,
+    values: [273, 201, 210, 249, 241, 177, 246, 211, 251],
+  },
+];
+const channels = [
+  {
+    id: "screen-explain",
+    name: "Screen Explain TV",
+    handle: "screenexplaintv",
+    subs: "29.3K",
+    uploads: "5.8K",
+    metrics,
+    source:
+      "May views are exact. The line bridges July and September because August views were hidden.",
+  },
+  {
+    id: "prime-flix",
+    name: "PrimeFlix TV",
+    handle: "PrimeFlixTV",
+    subs: "23.3K",
+    uploads: "5.4K",
+    source: "May’s 258 published videos are exact.",
+    metrics: [
+      {
+        label: "Views gained",
+        total: "7,595,493",
+        max: 1600000,
+        values: [
+          900000, 550000, 430000, 900000, 1030000, 750000, 1000000, 820000,
+          1330000,
+        ],
+      },
+      {
+        label: "Subscribers gained",
+        total: "9,500",
+        max: 2000,
+        values: [1100, 500, 700, 1550, 1660, 690, 1270, 890, 980],
+      },
+      {
+        label: "Videos published",
+        total: "1,954",
+        max: 312,
+        values: [178, 142, 193, 230, 258, 192, 250, 251, 260],
+      },
+    ],
+  },
+  {
+    id: "newzflix",
+    name: "NewzFlix",
+    handle: "NewsFlix-official",
+    subs: "265",
+    uploads: "405",
+    source:
+      "Source · YouTube Studio. Daily points and abbreviated totals are approximate. Shorts are included in channel views.",
+    metrics: [
+      {
+        label: "Channel views",
+        total: "250,000",
+        max: 24300,
+        values: [
+          0, 0, 0, 0, 0, 0, 0, 600, 8000, 3500, 7100, 7600, 13500, 23800, 14300,
+          10700, 8600, 22200, 23900, 15500, 8700, 11200, 8700, 10500, 19300,
+          9300, 7700, 6000, 6300, 10700,
+        ],
+      },
+      {
+        label: "Shorts views",
+        total: "220,000",
+        max: 22800,
+        values: [
+          0, 0, 0, 0, 0, 0, 0, 500, 2400, 3100, 7000, 6700, 11000, 22300, 11800,
+          8400, 7000, 21400, 22300, 14200, 7400, 9800, 7700, 9100, 18200, 8600,
+          7000, 5300, 6000, 10000,
+        ],
+      },
+      {
+        label: "Engaged views · Shorts",
+        total: "96,200",
+        max: 10000,
+        values: [
+          0, 0, 0, 0, 0, 0, 0, 300, 1300, 1600, 3700, 3400, 5300, 9500, 5800,
+          4200, 3400, 8700, 9700, 6100, 3200, 4200, 3200, 3700, 7400, 3400,
+          2900, 2100, 2400, 3700,
+        ],
+      },
+      {
+        label: "Likes · Shorts",
+        total: "2,700",
+        max: 300,
+        values: [
+          0, 0, 0, 0, 0, 0, 0, 0, 35, 45, 95, 90, 130, 225, 175, 75, 75, 300,
+          270, 165, 115, 120, 90, 100, 290, 90, 80, 55, 45, 85,
+        ],
+      },
+      {
+        label: "Subscribers gained · Shorts",
+        total: "208",
+        max: 30,
+        values: [
+          0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 12, 11, 16, 11, 11, 10, 19, 22, 16,
+          9, 7, 1, 7, 18, 5, 5, 7, 4, 8,
+        ],
+      },
+    ],
+  },
+];
+---
+
+{channels.map(({ id, name, handle, subs, uploads, metrics, source }) => (
+  <div
+    class="report"
+    id={id}
+    role="region"
+    aria-label={name + " analytics"}
+    data-metrics={JSON.stringify(metrics)}
+  >
+    <div class="pin">
+      <small>
+        ◆ CHANNEL ANALYTICS &nbsp; / &nbsp;{" "}
+        {id === "newzflix" ? "1 – 30 NOV 2026" : "JAN – SEP 2026"}
+      </small>
+      <h2>{name}</h2>
+      <div class="meta">
+        <a
+          href={"https://www.youtube.com/@" + handle + "/videos"}
+          target="_blank"
+          rel="noopener"
+        >
+          @{handle} ↗
+        </a>
+        <span>{subs} subscribers</span>
+        <span>{uploads} videos</span>
+      </div>
+      <div class="dashboard">
+        <div class="metrics">
+          {metrics.map(({ label, total }, i) => (
+            <div class="metric" aria-current={i === 0 ? "step" : undefined}>
+              <span>{label}</span>
+              <b aria-hidden="true">
+                {id === "newzflix" && i < 4 && "≈"}
+                <span>{total}</span>
+              </b>
+              <span class="sr">{total}</span>
+            </div>
+          ))}
+        </div>
+        <div class="plot">
+          <div class="summary">
+            <span>{id === "newzflix" ? "DAILY TREND" : "MONTHLY TREND"}</span>
+            <output></output>
+          </div>
+          <div class="graphArea">
+            <svg
+              viewBox="0 0 900 240"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id={id + "-tint"} x1="0" x2="0" y1="0" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".38" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              {metrics.map(({ values, max }, i) => {
+                const points = values.map((v) => 230 - (v / max) * 220);
+                const step = 900 / (values.length - 1);
+                const line = points.reduce(
+                  (s, y, j) =>
+                    j
+                      ? s +
+                        " C " +
+                        (j - 0.5) * step +
+                        " " +
+                        points[j - 1] +
+                        " " +
+                        (j - 0.5) * step +
+                        " " +
+                        y +
+                        " " +
+                        j * step +
+                        " " +
+                        y
+                      : "M0 " + y,
+                  "",
+                );
+                return (
+                  <g class:list={{ chosen: i === 0 }}>
+                    <path
+                      d={line + " V240 H0 Z"}
+                      fill={"url(#" + id + "-tint)"}
+                    />
+                    <path
+                      class="trace"
+                      d={line}
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      vector-effect="non-scaling-stroke"
+                      pathLength="1"
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+            <div class="guide">
+              <i></i>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max={metrics[0].values.length - 1}
+              value={id === "newzflix" ? 18 : 4}
+              aria-label={id === "newzflix" ? "Inspect day" : "Inspect month"}
+            />
+          </div>
+          <div class="axis">
+            {(id === "newzflix"
+              ? ["1 Nov", "11 Nov", "20 Nov", "30 Nov"]
+              : ["Jan", "Mar", "May", "Jul", "Sep"]
+            ).map((m) => (
+              <span>{m}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="note">
+        {id !== "newzflix" &&
+          "Source · vidIQ snapshot. Totals as reported. Monthly values are estimates."}{" "}
+        {source}
+      </div>
+    </div>
+  </div>
+))}
+<script>
+  import "../lib/channel";
+</script>
+<style>
+  .report {
+    min-height: 285svh;
+    scroll-margin-top: 0;
+  }
+  .report h2 {
+    font-size: clamp(38px, 6vw, 110px);
+    margin: 1rem 0;
+  }
+  .meta,
+  .summary,
+  .axis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .meta {
+    justify-content: start;
+    gap: 2vw;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+
+  .summary output,
+  .meta a {
+    color: var(--accent);
+  }
+  .dashboard {
+    display: grid;
+    grid-template-columns: 27% 1fr;
+    gap: 4vw;
+    padding: 3vw;
+    margin: 30px 0 14px;
+    background: #07090cf5;
+    color: white;
+    border: 1px solid #ffffff30;
+    border-radius: 16px;
+  }
+  .metrics {
+    display: grid;
+  }
+  .metric {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-left: 2px solid #ffffff29;
+    text-align: left;
+    color: #bbb;
+    padding: 1vw 1.6vw;
+    font-size: 14px;
+  }
+  .metric b {
+    display: block;
+    font-size: clamp(22px, 3.4vw, 72px);
+    letter-spacing: -0.05em;
+  }
+  .metric[aria-current="step"] {
+    color: var(--accent);
+    border-color: currentColor;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent
+    );
+  }
+  .plot {
+    align-self: center;
+  }
+  .summary,
+  .axis,
+  .note {
+    font: 13px monospace;
+  }
+  .axis,
+  .note {
+    opacity: 0.75;
+  }
+  .graphArea {
+    height: clamp(170px, 19vw, 400px);
+    margin: 24px 0 12px;
+    position: relative;
+    background: linear-gradient(#fff2 1px, transparent 1px) 0 0/100% 25%;
+    border-bottom: 1px solid #fff3;
+    color: var(--accent);
+  }
+  .graphArea svg,
+  .graphArea input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .graphArea input {
+    opacity: 0;
+    cursor: crosshair;
+  }
+  .graphArea:focus-within {
+    outline: 1px dotted currentColor;
+  }
+  g:not(.chosen) {
+    display: none;
+  }
+  .guide {
+    position: absolute;
+    left: var(--x);
+    height: 100%;
+    width: 1px;
+    background: #ffffff66;
+  }
+  .guide i {
+    position: absolute;
+    top: var(--y);
+    width: 11px;
+    height: 11px;
+    background: currentColor;
+    border-radius: 50%;
+    translate: -50% -50%;
+    box-shadow: 0 0 18px currentColor;
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding: clamp(86px, 11svh, 150px) 0 4svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sr {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .metric b {
+    font-variant-numeric: tabular-nums;
+  }
+  .graphArea svg {
+    clip-path: inset(0 var(--hidden, 0%) 0 0);
+  }
+  .drawing .guide,
+  .drawing output {
+    visibility: hidden;
+  }
+  .note {
+    line-height: 1.45;
+  }
+  @media (max-width: 820px) {
+    .dashboard {
+      grid-template-columns: 1fr;
+      padding: 13px;
+      gap: 15px;
+      margin: 16px 0 10px;
+    }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px;
+    }
+    .summary,
+    .axis,
+    .meta,
+    .note,
+    .report small {
+      font-size: 11px;
+    }
+    .pin {
+      padding: 104px 0 10px;
+    }
+    .graphArea {
+      height: clamp(100px, 21svh, 180px);
+      margin: 12px 0;
+    }
+    .report h2 {
+      font-size: clamp(28px, 8vw, 44px);
+    }
+  }
+  @media (max-height: 580px) and (min-aspect-ratio: 1/1) {
+    .dashboard {
+      grid-template-columns: 30% 1fr;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    .pin {
+      padding: 64px 0 0;
+    }
+    .metric {
+      display: block;
+      padding: 3px;
+      font-size: 11px;
+    }
+    .metric b {
+      font-size: 18px;
+    }
+    .report h2 {
+      font-size: 26px;
+      margin: 4px 0;
+    }
+    .graphArea {
+      height: 90px;
+      margin: 5px 0;
+    }
+    .note,
+    .meta,
+    .summary,
+    .axis {
+      font-size: 10px;
+    }
+  }
+  @media print {
+    .report {
+      display: none;
+    }
+  }
+  #newzflix {
+    min-height: 395svh;
+  }
+  #newzflix .metric {
+    padding-block: 0.55vw;
+  }
+  #newzflix .metric b {
+    font-size: clamp(22px, 2.7vw, 54px);
+  }
+  @media (max-width: 820px) {
+    #newzflix .metric {
+      padding: 5px;
+    }
+    #newzflix .metric span:first-child {
+      font-size: 12px;
+    }
+    #newzflix .metric b {
+      font-size: 19px;
+    }
+    #newzflix .graphArea {
+      height: clamp(84px, 17svh, 160px);
+    }
+  }
+  @media (max-height: 720px) {
+    #newzflix .metric {
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    #newzflix .metric b {
+      font-size: 16px;
+    }
+    #newzflix .dashboard {
+      margin: 10px 0;
+      gap: 10px;
+      padding: 9px;
+    }
+    #newzflix h2 {
+      margin: 6px 0;
+    }
+    #newzflix .note {
+      font-size: 10px;
+    }
+  }
+</style>

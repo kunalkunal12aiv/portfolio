@@ -1,0 +1,364 @@
+#mode {
+  border: 1px solid #8889;
+  border-radius: 30px;
+}
+#mode button {
+  border: 0;
+  padding: 8px 13px;
+}
+#mode [aria-pressed="true"] {
+  background: var(--accent);
+  color: black;
+}
+html:not(.red) .live canvas {
+  opacity: 1;
+}
+.hero.fallback {
+  background: center/cover url("/lens.webp");
+}
+.gridStory,
+.grid .hero,
+.grid .iris,
+.finalFrame {
+  display: none;
+}
+.grid #top {
+  height: auto;
+}
+.grid {
+  --bg: #090a0c;
+  --accent: #02d2e3;
+  --ink: #f7fafb;
+}
+.grid body {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-weight: 500;
+}
+.grid header {
+  color: white;
+  mix-blend-mode: difference;
+  background: none;
+  backdrop-filter: none;
+  text-transform: uppercase;
+}
+.grid #mode {
+  background: #111;
+  color: white;
+  mix-blend-mode: normal;
+}
+.grid #mode [aria-pressed="true"] {
+  background: white;
+}
+.grid .gridStory {
+  display: block;
+}
+.cover,
+.graph {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+.cover {
+  color: #07090b;
+  background: #f7fafb;
+  transform: scale(calc(1 - var(--recede, 0) * 0.08));
+  filter: brightness(calc(1 - var(--recede, 0) * 0.5));
+  font-size: clamp(12px, 1vw, 18px);
+  line-height: 1.5;
+}
+.cover:before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: repeating-radial-gradient(
+    ellipse at 82% 25%,
+    transparent 0 60px,
+    #b6c9cd70 61px,
+    transparent 62px 85px
+  );
+  transform: rotate(-24deg);
+}
+.portrait,
+.grid .finalFrame {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: min(93svh, 72vw);
+  aspect-ratio: 3/4;
+  background: url(/grid.webp) left center/200% 100%;
+  mix-blend-mode: multiply;
+  transition: translate 0.25s;
+}
+.portrait canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.byline,
+.cover aside {
+  position: absolute;
+  left: 5%;
+  top: 47%;
+  transform: translateY(-50%);
+}
+.grid h1,
+.grid h2,
+.grid h3 {
+  font-family: Oswald, sans-serif;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  line-height: 1;
+  font-weight: 700;
+}
+.grid h1 {
+  transform: none;
+  font-size: min(10vw, 16svh);
+  margin: 12px 0 30px;
+}
+.grid em {
+  font: 500 12px "Space Grotesk";
+  letter-spacing: 0.12em;
+}
+.byline em,
+.cover aside em {
+  color: #007783;
+}
+.cover aside {
+  left: auto;
+  right: 5%;
+  padding: 20px;
+  width: 19%;
+  border-block: 1px solid #93a2aa;
+  background: #f7fafbc9;
+}
+.cover aside:before,
+.cover aside:after {
+  content: "+";
+  position: absolute;
+  top: -13px;
+  left: -6px;
+}
+.cover aside:after {
+  top: auto;
+  left: auto;
+  right: -6px;
+  bottom: -12px;
+}
+.cover hr {
+  border: 0;
+  border-top: 1px dashed #859099;
+  margin: 20px 0;
+}
+#visor {
+  display: block;
+  background: black;
+  color: white;
+  font-size: 12px;
+  border-radius: 0;
+  padding: 10px 13px;
+  margin-top: 12px;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 91% 100%, 0 100%);
+}
+#visor:hover {
+  background: #006874;
+}
+.down,
+.spec {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  font-size: 12px;
+}
+.spec {
+  left: auto;
+  right: 5%;
+}
+#workflow {
+  height: 185vh;
+  position: relative;
+  background: #090a0c;
+}
+.graph {
+  display: flex;
+  align-items: center;
+  padding: 5vw;
+  background: radial-gradient(#333 1px, transparent 1px) 0 0/16px 16px;
+}
+.graph h2 {
+  color: var(--accent);
+  font-size: 7vw;
+  margin: 18px 0;
+}
+.graph > div {
+  width: 30%;
+}
+.graph svg {
+  width: 70%;
+  overflow: visible;
+}
+#needle {
+  filter: drop-shadow(0 0 9px cyan);
+}
+.grid #c0 {
+  background: #090a0c;
+}
+.grid .screen {
+  clip-path: polygon(0 0, 92% 0, 100% 12%, 100% 100%, 8% 100%, 0 88%);
+}
+.grid #c1 {
+  background: #f7fafb;
+  color: black;
+}
+.grid #c1 small {
+  color: #006874;
+}
+.grid #c2 article.passed h3 {
+  color: var(--accent);
+}
+.grid #c3 {
+  background: white;
+  color: black;
+  min-height: 90svh;
+}
+.grid .finalFrame {
+  display: block;
+  background-position: right;
+  left: 77%;
+  height: min(80svh, 58vw);
+  z-index: -1;
+}
+.grid #c3 small {
+  color: #007783;
+}
+.grid #c3 h2 {
+  font-size: 8vw;
+}
+.grid #c3 h3 {
+  font: 500 2.6vw "Space Grotesk";
+  text-transform: none;
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .portrait {
+    height: min(67svh, 133vw);
+  }
+  .byline {
+    top: 15%;
+    transform: none;
+    left: 6%;
+    font-size: 11px;
+  }
+  .grid h1 {
+    font-size: 15vw;
+    margin: 4px 0 10px;
+  }
+  .cover aside {
+    top: 17%;
+    right: 5%;
+    width: auto;
+    transform: none;
+    padding: 4px;
+    font-size: 0;
+    background: none;
+    border: none;
+  }
+  .cover aside hr,
+  .cover aside em,
+  .cover aside:before,
+  .cover aside:after,
+  .spec {
+    display: none;
+  }
+  .down {
+    background: white;
+    padding: 8px;
+    bottom: 3%;
+  }
+  .graph {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5vh;
+  }
+  .graph > div,
+  .graph svg {
+    width: 100%;
+  }
+  .graph h2 {
+    font-size: 13vw;
+  }
+  .grid .finalFrame {
+    height: min(53svh, 100vw);
+    left: 50%;
+  }
+  .grid #c3 {
+    justify-content: flex-start;
+    padding-top: 12vh;
+  }
+  .grid #c3 h2 {
+    font-size: 12vw;
+  }
+  .grid #c3 h3 {
+    font-size: 5vw;
+  }
+}
+@media print {
+  .grid .finalFrame {
+    display: none;
+  }
+  .grid #c3 {
+    min-height: 0;
+    padding: 0;
+  }
+}
+.grid .portrait:after {
+  content: "";
+  position: absolute;
+  inset: 8% 19% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00edff, transparent);
+  box-shadow: 0 0 14px #00d6e8;
+  pointer-events: none;
+  animation: tracking 5s infinite;
+}
+@keyframes tracking {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  35%,
+  100% {
+    top: 65%;
+  }
+}
+.grid .finalFrame,
+.portrait {
+  mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent);
+}
+.grid .graph text {
+  font-family: "Space Grotesk";
+}
+@media (max-width: 800px) {
+  .grid .graph text {
+    font-size: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid .portrait:after {
+    display: none;
+  }
+  .grid #workflow {
+    height: 100svh;
+  }
+}
+@media print {
+  .grid #c3 h3 {
+    font-size: 11pt;
+  }
+}

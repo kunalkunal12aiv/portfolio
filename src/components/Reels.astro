@@ -1,0 +1,220 @@
+---
+const reels = [
+  ["astra", "Astra", "0:43"],
+  ["redline", "Redline · Sound Design", "1:03"],
+  ["hook", "Triple Hook V3", "1:06"],
+  ["triple", "Triple Hook Reel", "1:06"],
+];
+---
+
+<div class="showcase" id="reels" role="region" aria-label="Reel showcase">
+  <small>▶ &nbsp; SHORT FORM &nbsp; / &nbsp; 01 — 04</small>
+  <h2>Reel showcase</h2>
+  <div class="roll">
+    {reels.map(([file, title, duration], i) => (
+      <figure>
+        <video
+          aria-label={title}
+          data-src={"/reels/" + file + ".mp4"}
+          poster={"/reels/" + file + ".webp"}
+          muted
+          playsinline
+          loop
+          role="button"
+          tabindex="0"
+          preload="none"
+        ></video>
+        <figcaption>
+          <div>
+            <small>
+              0{i + 1} &nbsp; / &nbsp; {duration}
+            </small>
+            <strong>{title}</strong>
+          </div>
+          <button
+            type="button"
+            aria-label={"Sound for " + title}
+            aria-pressed="false"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            >
+              <path d="M3 9H7L12 5V19L7 15H3Z" />
+              <path class="off" d="M16 9L22 15M22 9L16 15" />
+              <path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+            </svg>
+            <span>Unmute</span>
+          </button>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<script>
+  const videos = [
+    ...document.querySelectorAll<HTMLVideoElement>(".showcase video"),
+  ];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const video of videos) {
+    const button = video.parentElement!.querySelector("button")!;
+    let visible = false,
+      manualPause = false;
+    function syncSound() {
+      const audible = !video.muted && video.volume > 0;
+      if (audible)
+        for (const other of videos) if (other !== video) other.muted = true;
+      button.setAttribute("aria-pressed", String(audible));
+      button.querySelector("span")!.textContent = audible ? "Mute" : "Unmute";
+    }
+    function play() {
+      void video.play().catch(() => {
+        /* Retry on the next user tap. */
+      });
+    }
+    const title = video.getAttribute("aria-label");
+    function updateLabel() {
+      video.setAttribute(
+        "aria-label",
+        (video.paused ? "Play " : "Pause ") + title,
+      );
+    }
+    updateLabel();
+    video.addEventListener("play", updateLabel);
+    video.addEventListener("pause", updateLabel);
+    video.onclick = () => {
+      if (video.paused) play();
+      else video.pause();
+    };
+    video.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!e.repeat) video.click();
+      }
+    };
+    function syncPlayback() {
+      if (!visible || document.hidden) {
+        video.pause();
+        video.muted = true;
+      } else if (!manualPause && !reduced.matches) play();
+    }
+    video.muted = true;
+    video.addEventListener("volumechange", syncSound);
+    video.addEventListener("pause", () => {
+      if (visible && !document.hidden && video.paused) manualPause = true;
+    });
+    video.addEventListener("play", () => {
+      manualPause = false;
+    });
+    button.onclick = () => {
+      video.muted = !video.muted && video.volume > 0;
+      if (!video.volume) video.volume = 1;
+      if (!video.muted && video.paused) play();
+      syncSound();
+    };
+    document.addEventListener("visibilitychange", syncPlayback);
+    new IntersectionObserver(
+      ([entry]) => {
+        const next = entry.intersectionRatio >= 0.35;
+        if (next === visible) return;
+        visible = next;
+        if (visible && !video.src) video.src = video.dataset.src!;
+        syncPlayback();
+      },
+      { threshold: 0.35 },
+    ).observe(video);
+  }
+</script>
+<style>
+  .showcase {
+    padding-bottom: 7vw;
+    scroll-margin-top: 100px;
+  }
+  .showcase h2 {
+    margin: 12px 0 3vw;
+  }
+  .roll {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2vw;
+    max-width: 154svh;
+    margin: auto;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 9/16;
+    display: block;
+    object-fit: contain;
+    cursor: pointer;
+    background: #000;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+  }
+  figure:has([aria-pressed="true"]) video {
+    border-color: var(--accent);
+  }
+  figcaption,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  figcaption {
+    justify-content: space-between;
+    padding: 15px 0;
+  }
+  strong {
+    font-size: clamp(15px, 1.25vw, 25px);
+    margin-top: 5px;
+    letter-spacing: -0.03em;
+  }
+  button {
+    font-size: 12px;
+    padding: 10px;
+    border-color: #ffffff66;
+  }
+  button[aria-pressed="true"],
+  button:hover {
+    background: var(--accent);
+    color: black;
+  }
+  button[aria-pressed="true"] .off,
+  button[aria-pressed="false"] .on {
+    display: none;
+  }
+  @media (max-width: 1000px) {
+    .roll {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 4vw;
+      max-width: none;
+      scrollbar-color: var(--accent) transparent;
+      scrollbar-width: thin;
+    }
+    figure {
+      flex: 0 0 min(79vw, 36svh);
+      scroll-snap-align: start;
+    }
+    .showcase {
+      padding-bottom: 60px;
+    }
+    .showcase h2 {
+      font-size: 10vw;
+      margin-bottom: 22px;
+    }
+  }
+  @media print {
+    .showcase {
+      display: none;
+    }
+  }
+</style>

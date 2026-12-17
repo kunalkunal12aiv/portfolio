@@ -119,19 +119,11 @@ export const skills = {
 
 export const projects = [
   {
-    title: "Sortmyshaadi",
-    github: "https://github.com/kunalkunal12aiv/sortmyshaadi",
-    description: [
-      "Developed web and content system for a modern wedding-tech startup.",
-      "Handled UX, frontend, backend and social media launch strategy.",
-    ],
-  },
-  {
     title: "Kidzclo",
     github: "https://github.com/kunalkunal12aiv/Kidzclub",
     description: [
-      "Built branding, website creatives, and video content for kidswear ecommerce.",
-      "Set up organic & paid channel strategy with data-driven iterations.",
+      "I created branding, website visuals and videos for Kidzclo. The Miss n Kids Winner of the Day (WOTD) referral program alone reached over 3 lakh people in one month. Each day, one child won a free outfit.",
+      "For the Bloom Exhibition on 21–22 December at Sai Gardens in Khandari, Agra, Miss n Kids teamed up with Toni & Guy and Sky Touch. We offered free Polaroids, haircuts for 100 participants and a ₹6,000 photoshoot prize for three winners.",
     ],
   },
   {
@@ -144,10 +136,10 @@ export const projects = [
   },
   {
     title: "Chloe Carter (Virtual Influencer)",
-    github: "https://www.youtube.com/@the_curious_chloe/",
+    github: "https://www.instagram.com/the_curious_chloe/reels/",
     description: [
-      "Designed and developed the visual identity, motion graphics and content pipeline for virtual influencer.",
-      "Produced animated posts, reels + AI-assisted storytelling content.",
+      "I created the visual identity and motion graphics for Chloe Carter, a virtual influencer. Her reels explored brand campaigns, including the indē wild Chai Rave.",
+      "Our team also collaborated with Diipa Büller-Khosla.",
     ],
   },
 ];
@@ -203,3 +195,6 @@ export const awards = [
     position: "Most Impactful Hack",
   },
 ];
+
+
+

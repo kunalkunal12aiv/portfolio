@@ -1,0 +1,197 @@
+---
+const tools = [
+  {
+    name: "Wondershare Filmora",
+    count: 2000,
+    icon: "filmora",
+    color: "#64f6cf",
+  },
+  { name: "CapCut", count: 300, icon: "capcut", color: "#fff" },
+  {
+    name: "Premiere Pro",
+    count: 100,
+    icon: "adobe-premiere",
+    color: "#a2a2ff",
+  },
+  {
+    name: "After Effects",
+    count: 100,
+    icon: "adobe-after-effects",
+    color: "#c3acff",
+  },
+  { name: "Codex", count: 30, icon: "codex", color: "#85caff" },
+];
+---
+
+<div id="project-counts" role="region" aria-labelledby="projects-heading">
+  <small>◆ &nbsp; PRODUCTION LOG</small>
+  <h2 id="projects-heading">Projects by tool</h2>
+  <dl>
+    {tools.map(({ name, count, icon, color }) => (
+      <div style={{ "--color": color }}>
+        <dt>
+          <img
+            class={icon}
+            src={"/tools/" + icon + ".svg"}
+            width="48"
+            height="48"
+            alt=""
+          />
+          {name}
+        </dt>
+        <dd aria-label={count.toLocaleString("en-US") + "+ projects"}>
+          <b data-total={count}>{count.toLocaleString("en-US")}</b>+
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<script>
+  import { cue } from "../lib/sound";
+  const list = document.querySelector("#project-counts dl")!;
+  const numbers = list.querySelectorAll<HTMLElement>("[data-total]");
+  const format = new Intl.NumberFormat("en-US");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting || reduced.matches) {
+        cancelAnimationFrame(frame);
+        numbers.forEach((n) => {
+          n.textContent = format.format(Number(n.dataset.total));
+          n.closest("div")!.classList.remove("locked");
+        });
+        return;
+      }
+      const start = performance.now();
+      const stagger = 230,
+        duration = 1350;
+      function draw(now: number) {
+        const elapsed = now - start;
+        let counting = false;
+        numbers.forEach((number, i) => {
+          const card = number.closest("div")!;
+          if (card.classList.contains("locked")) return;
+          const p = Math.max(
+            0,
+            Math.min(1, (elapsed - i * stagger) / duration),
+          );
+          number.textContent = format.format(
+            Math.floor(Number(number.dataset.total) * (1 - (1 - p) ** 2)),
+          );
+          if (p === 1) {
+            card.classList.add("locked");
+            cue("lock", 0.84 + i * 0.1, 150);
+          } else if (p > 0) counting = true;
+        });
+        if (elapsed < duration + (numbers.length - 1) * stagger) {
+          if (counting) cue("tick", 0.82 + elapsed / 3200, 115);
+          frame = requestAnimationFrame(draw);
+        }
+      }
+      draw(start);
+    },
+    { threshold: 0.18 },
+  );
+  observer.observe(list);
+</script>
+<style>
+  #project-counts {
+    padding: 7vw 0 10vw;
+    scroll-margin-top: 90px;
+  }
+  h2 {
+    margin: 16px 0 4vw;
+    font-size: clamp(38px, 6vw, 110px);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0;
+    border-block: 1px solid #ffffff38;
+    background: #090b10eb;
+    color: #fff;
+  }
+  dl div {
+    padding: 2.4vw 1.4vw;
+    border-inline-start: 1px solid #ffffff24;
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.65vw;
+    font-size: clamp(13px, 1.12vw, 24px);
+  }
+  img {
+    width: clamp(36px, 3.2vw, 60px);
+    height: auto;
+    flex: none;
+    border-radius: 21%;
+    filter: drop-shadow(
+      0 0 9px color-mix(in srgb, var(--color) 44%, transparent)
+    );
+    transition:
+      transform 0.35s,
+      filter 0.35s;
+  }
+  .filmora {
+    background: linear-gradient(135deg, #fff 42%, #44f6cc 43%);
+  }
+  .capcut {
+    background: white;
+    padding: 6px;
+  }
+  dl div:hover img {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+  .locked img {
+    animation: pop 0.55s ease-out;
+  }
+  .locked dd {
+    animation: land 0.5s ease-out;
+    transform-origin: left center;
+  }
+  @keyframes pop {
+    45% {
+      scale: 1.12;
+      filter: drop-shadow(0 0 16px var(--color));
+    }
+  }
+  @keyframes land {
+    40% {
+      scale: 1.055;
+      text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 48%, transparent);
+    }
+  }
+  dd {
+    margin: 1.5vw 0 0;
+    font-size: 4.5vw;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 1000px) {
+    dl {
+      display: block;
+    }
+    dl div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 3%;
+      border: 0;
+      border-bottom: 1px solid #ffffff24;
+    }
+    dt {
+      gap: 10px;
+    }
+    dd {
+      margin: 0;
+      font-size: clamp(26px, 6vw, 44px);
+    }
+    #project-counts {
+      padding: 60px 0 80px;
+    }
+  }
+</style>

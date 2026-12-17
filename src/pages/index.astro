@@ -1,24 +1,360 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import GlassHeader from "@/components/GlassHeader";
-import HeroSection from "@/components/HeroSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import ProjectsSection from "@/components/ProjectsSection";
-//import AwardsSection from "@/components/AwardsSection";
-import EducationSection from "@/components/EducationSection";
-import Footer from "@/components/Footer";
+import {
+  personalInfo as info,
+  projects,
+  workExperience,
+  education,
+} from "../lib/data";
+import "../styles/cinema.css";
+import "../styles/edit.css";
+import Sound from "../components/Sound.astro";
+import ToolRain from "../components/ToolRain.astro";
+import ProjectCounts from "../components/ProjectCounts.astro";
+import Channel from "../components/Channel.astro";
+import Reels from "../components/Reels.astro";
+import Effects from "../components/Effects.astro";
+import Grid from "../components/Grid.astro";
+import "../styles/grid.css";
+const credits = [
+  [
+    "Sanskrati Production",
+    "YouTube channel management · Mumbai",
+    "I ran Screen Explain TV and Prime Flix TV, two English-language channels for US audiences. I researched topics, planned videos, supervised two editing interns and managed uploads. After publishing, I reviewed performance to guide the next round of content and handled the channel handover.",
+  ],
+  [
+    "Vaishnokripa Mercantile",
+    "Content creation & paid advertising",
+    "I created content and edited videos for Business Idea Channel. I also managed ad campaigns for Vaishnokripa Mercantile. I spent about three to four months on the team full time before continuing as a freelancer.",
+  ],
+];
+const cuts = [
+  ...credits.map(([title, role, text]) => ({
+    title,
+    role,
+    text,
+    url:
+      title === "Vaishnokripa Mercantile"
+        ? "https://www.youtube.com/@businessideachannel4972"
+        : "",
+  })),
+  ...[...projects].reverse().map(({ title, github, description }, i) => ({
+    title,
+    role: [
+      "Motion graphics",
+      "Fashion & branding",
+      "Referral campaign & events",
+    ][i],
+    text: description.join(title === "Kidzclo" ? "\n" : " "),
+    url: github,
+  })),
+];
+const covers = [
+  "/sanskrati-analytics.svg",
+  "/business-idea.svg",
+  "/chloe-chai.webp",
+  "/rebrag.webp",
+  "/miss-n-kids.svg",
+];
+const chapters = ["Work", "About", "Résumé", "Contact"];
 ---
 
-<Layout>
-  <GlassHeader client:only="react" />
-  <main class="min-h-screen">
-    <HeroSection client:only="react" />
-    <ExperienceSection client:only="react" />
-    <SkillsSection client:only="react" />
-    <ProjectsSection client:only="react" />
-    
-    <EducationSection client:only="react" />
-  </main>
-  <Footer client:only="react" />
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23c2ff00%27/%3E%3Ctext x=%275%27 y=%2726%27 font-size=%2727%27 font-weight=%27900%27%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <title>Kunal — Video Editor & YouTube Strategist</title>
+    <meta
+      name="description"
+      content="Kunal’s video editing, channel management and web development portfolio. Based in Agra, India."
+    />
+    <script is:inline>
+      let styleMode = "lens";
+      try {
+        styleMode = localStorage.getItem("portfolio-view-v2") || "lens";
+      } catch {}
+      document.documentElement.classList.toggle("grid", styleMode === "grid");
+      document.documentElement.classList.toggle("red", styleMode === "film");
+    </script>
+  </head>
+  <body>
+    <ToolRain />
+    <div class="meter" aria-hidden="true"></div>
+    <header>
+      <a href="#top" class="logo" aria-label="Kunal home">
+        K
+      </a>
+      <nav>
+        {chapters.map((name, i) => (
+          <a href={"#c" + i}>{name}</a>
+        ))}
+      </nav>
+      <Sound />
+      <div id="mode" role="group" aria-label="Portfolio style">
+        <button data-view="lens">Cinema</button>{" "}
+        <button data-view="grid">Grid</button>
+        <button data-view="film">Filmstrip</button>
+      </div>
+    </header>
+    <main>
+      <div id="top">
+        <Grid />
+        <div class="hero">
+          <canvas aria-hidden="true"></canvas>
+
+          <img class="art film" src="/film.webp" alt="" />
+          <svg
+            class="rays"
+            aria-hidden="true"
+            viewBox="0 0 1600 900"
+            preserveAspectRatio="none"
+          >
+            {[0, 1, 2].map((i) => (
+              <path
+                pathLength="100"
+                d={
+                  [
+                    "M-20 800 Q300 725 680 514 T1630 70",
+                    "M0 880 Q1040 800 1630 390",
+                    "M280 980 Q1440 700 1680 490",
+                  ][i]
+                }
+                style={"animation-delay:-" + i * 1.3 + "s"}
+              />
+            ))}
+          </svg>
+          <div class="opticNote" aria-hidden="true">
+            ◆ <span>FOCUS</span>
+          </div>
+          <div class="intro">
+            <h1>KUNAL</h1>
+            <strong>Video Editor &amp; YouTube Strategist</strong>
+            <a class="cta" href="#c0">
+              <b>↓</b> Watch reels
+            </a>
+          </div>
+          <div class="fx" aria-hidden="true">
+            <span>01 / RACK FOCUS</span>
+            <span>02 / SPEED RAMP</span>
+            <span>03 / LIGHT LEAK</span>
+            <span>04 / MATCH CUT</span>
+          </div>
+          <div class="deck" aria-hidden="true">
+            <div class="clock">
+              ▶ <output>00:00:00</output>
+            </div>
+            <div class="track">
+              <div class="ticks">
+                {Array.from({ length: 13 }, (_, i) => (
+                  <span>
+                    {i === 12 ? "1:00" : "0:" + String(i * 5).padStart(2, "0")}
+                  </span>
+                ))}
+              </div>
+              <div class="frames"></div>
+              <i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="c0">
+        <Reels />
+        <Channel />
+        <ProjectCounts />
+        <small>01 / PROGRAM MONITOR</small>
+        <h2>Selected work</h2>
+        <div class="sequence" id="selected-work">
+          <div class="monitor">
+            <div class="screen">
+              {cuts.map(({ title }, i) =>
+                covers[i] ? (
+                  <a
+                    class="still project-cover"
+                    href={covers[i]}
+                    aria-label={"Enlarge " + title + " cover"}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <img src={covers[i]} alt="" loading="lazy" />
+                    {i === 2 && <span>Concept cover</span>}
+                  </a>
+                ) : (
+                  <div
+                    class="still"
+                    aria-hidden="true"
+                    style={{
+                      backgroundPosition:
+                        (i % 2 ? "100%" : "0%") +
+                        " " +
+                        Math.floor(i / 2) * 50 +
+                        "%",
+                    }}
+                  ></div>
+                ),
+              )}
+              <div class="safe"></div>
+              <div class="cutPointer">✂ CUT</div>
+              <label>● &nbsp; CONCEPT ART</label>
+              <b>+</b>
+            </div>
+            <div class="scrub" aria-hidden="true">
+              {cuts.map((_, i) => (
+                <span>V{1 + i}</span>
+              ))}
+              <i></i>
+            </div>
+            <div class="wave">
+              {Array.from({ length: 100 }, (_, i) => (
+                <i
+                  style={{
+                    height:
+                      10 +
+                      80 * Math.abs(Math.cos(i * 0.13) * Math.sin(i * 37)) +
+                      "%",
+                    animationDelay: -i * 0.17 + "s",
+                  }}
+                ></i>
+              ))}
+            </div>
+          </div>
+          <div class="clips">
+            {cuts.map(({ title, role, url, text }, i) => (
+              <article>
+                <small>
+                  0{i + 1} &nbsp; / &nbsp; {role}
+                </small>
+                <h3>{url ? <a href={url}>{title} ↗</a> : title}</h3>
+                {text.split("\n").map((line) => (
+                  <p>{line}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Effects />
+      <section id="c1">
+        <small>02 / BEHIND THE EDIT</small>
+        <h2>About</h2>
+        <div class="grading" aria-hidden="true">
+          {["Shadows", "Midtones", "Highlights"].map((name, i) => (
+            <div>
+              <div class="wheel" style={"--n:" + i}>
+                <i></i>
+              </div>
+              {name}
+            </div>
+          ))}
+        </div>
+        <article>
+          <h3>Agra, India</h3>
+          <p>
+            I’m Kunal, a freelance video editor and web developer. I work on
+            both sides of a YouTube upload, from choosing the story and cutting
+            footage to studying how the video performed. I also build websites
+            with Astro and React and create motion graphics with After Effects
+            and Blender.
+          </p>
+        </article>
+      </section>
+      <section id="c2">
+        <small>03 / CAREER TIMELINE</small>
+        <h2>Résumé</h2>
+        <button id="print">Print / Save PDF ↗</button>
+        {credits.map(([name, role, desc]) => (
+          <article>
+            <h3>{name}</h3>
+            <div>
+              {role}
+              <p class="paper">{desc}</p>
+            </div>
+          </article>
+        ))}
+        {workExperience.map((job) => (
+          <article>
+            <div>
+              <small>{job.period}</small>
+              <h3>{job.company}</h3>
+            </div>
+            <div>
+              {job.position}
+              <p>{job.achievements.join(" ")}</p>
+            </div>
+          </article>
+        ))}
+        <article>
+          <h3>Education</h3>
+          <p>
+            {education[0].degree}
+            <br />
+            Self-directed study · 2020 – Present
+          </p>
+        </article>
+      </section>
+      <section id="c3">
+        <small>04 / CONTACT</small>
+        <div class="finalFrame" aria-hidden="true"></div>
+        <div class="iris" aria-hidden="true">
+          {Array.from({ length: 26 }, (_, i) => (
+            <i style={"--n:" + i}></i>
+          ))}
+        </div>
+        <h2>
+          Let’s cut
+          <br />
+          something<span>.</span>
+        </h2>
+        <h3>
+          <a href={"mailto:" + info.email}>{info.email} ↗</a>
+        </h3>
+        <p>
+          <a href={info.linkedin}>LinkedIn ↗</a> ·{" "}
+          <a href={info.github}>GitHub ↗</a>
+        </p>
+      </section>
+      <footer>
+        ◆ &nbsp; END OF SEQUENCE <a href="#top">Replay ↑</a>
+      </footer>
+    </main>
+    <script>
+      import "../lib/edit";
+      const root = document.documentElement;
+      import "../lib/grid";
+      const options =
+        document.querySelectorAll<HTMLButtonElement>("[data-view]");
+      function sync() {
+        const active = root.classList.contains("grid")
+          ? "grid"
+          : root.classList.contains("red")
+            ? "film"
+            : "lens";
+        if (active !== "grid") void import("../lib/motion");
+        options.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.view === active)),
+        );
+      }
+      sync();
+      options.forEach(
+        (b) =>
+          (b.onclick = () => {
+            const choice = b.dataset.view!;
+            root.classList.toggle("grid", choice === "grid");
+            root.classList.toggle("red", choice === "film");
+            try {
+              localStorage.setItem("portfolio-view-v2", choice);
+            } catch {}
+            sync();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            window.dispatchEvent(new Event("resize"));
+          }),
+      );
+      document
+        .querySelector("#print")!
+        .addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+---
+const effects = [
+  [
+    "Time remapping",
+    "Watch the speed ramp slow the shot, then accelerate through the turn.",
+  ],
+  [
+    "Rotoscoping",
+    "Follow the outline as the background falls away to reveal the matte.",
+  ],
+  [
+    "Motion tracking",
+    "The target follows the sculpture and plots its path across the frame.",
+  ],
+  [
+    "Color grading",
+    "Compare the flat original on the left with the sunset grade on the right.",
+  ],
+];
+---
+
+<div class="lab" id="effects" role="region" aria-label="Live editing demo">
+  <div class="panel">
+    <div class="tools">
+      <small>◆ &nbsp; SCROLL TO CHANGE EFFECT</small>
+      <h2>In the edit</h2>
+      {effects.map(([name, desc], i) => (
+        <div
+          class="effect"
+          aria-current={i === 0 ? "step" : undefined}
+          data-description={desc}
+        >
+          <span>0{i + 1}</span>
+          {name}
+          <i></i>
+        </div>
+      ))}
+      <p>{effects[0][1]}</p>
+    </div>
+    <div class="viewer">
+      <div class="line">
+        <span>◆ &nbsp; PROGRAM &nbsp; / &nbsp; ORBIT</span>
+        <span class="readout">00:00:00</span>
+      </div>
+      <canvas
+        width="960"
+        height="540"
+        aria-label="Animated metallic knot above a mountain lake with live editing overlays"
+      ></canvas>
+      <div class="line controls">
+        <button aria-label="Pause preview">Ⅱ</button>
+        <input
+          type="range"
+          min="0"
+          max="6000"
+          value="0"
+          aria-label="Preview position in milliseconds"
+        />
+        <span class="rate">1.00×</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import "../lib/effects";
+</script>
+<style>
+  .lab {
+    padding: 0 5vw;
+    min-height: 340svh;
+    background: linear-gradient(115deg, #101114cc, #06070999);
+    color: white;
+    border-block: 1px solid #ffffff25;
+    --glow: var(--accent);
+  }
+  :global(.red) .lab {
+    background: #0c0c0e;
+  }
+  .panel {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding: clamp(80px, 11svh, 130px) 0 4svh;
+    justify-content: center;
+    display: grid;
+    grid-template-columns: 31% 63%;
+    gap: 6%;
+    align-items: center;
+    max-width: 1850px;
+    margin: auto;
+  }
+  .lab h2 {
+    font-size: clamp(40px, 5.4vw, 110px);
+    margin: 12px 0 32px;
+  }
+  .tools .effect {
+    display: flex;
+    align-items: center;
+    gap: 1.3vw;
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-top: 1px solid #ffffff32;
+    border-radius: 0;
+    padding: 1.1em 0;
+    font-size: clamp(16px, 1.5vw, 32px);
+    letter-spacing: -0.03em;
+    color: #c4c5c8;
+  }
+  .tools span,
+  .line {
+    font: 12px monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .tools .effect[aria-current="step"],
+  .readout,
+  .rate {
+    color: var(--glow);
+  }
+  .tools i {
+    width: 9px;
+    height: 9px;
+    rotate: 45deg;
+    border: 1px solid;
+    margin-left: auto;
+  }
+  .tools .effect[aria-current="step"] i {
+    background: currentColor;
+    box-shadow: 0 0 12px;
+  }
+  .tools p {
+    font-size: clamp(14px, 1.1vw, 22px);
+    min-height: 4.7em;
+    color: #babcbe;
+    margin: 12px 0 0;
+  }
+  .viewer {
+    min-width: 0;
+    background: #121316;
+    border: 1px solid #ffffff30;
+    box-shadow: 0 20px 65px #0006;
+  }
+  .viewer canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    gap: 15px;
+  }
+  .controls button {
+    border: 0;
+    padding: 5px;
+    width: 28px;
+    color: var(--glow);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--glow);
+    cursor: ew-resize;
+  }
+  @media (max-width: 850px) {
+    .panel {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      padding: clamp(80px, 11svh, 130px) 0 4svh;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .tools,
+    .viewer {
+      width: 100%;
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+    .tools small,
+    .tools h2,
+    .tools p {
+      grid-column: 1/-1;
+    }
+    .tools .effect {
+      font-size: clamp(12px, 3.25vw, 17px);
+      gap: 6px;
+    }
+    .tools i {
+      display: none;
+    }
+    .tools span {
+      font-size: 10px;
+    }
+    .tools p {
+      min-height: 3.2em;
+    }
+    .lab h2 {
+      margin: 6px 0 18px;
+    }
+    .line {
+      font-size: 10px;
+      padding: 10px;
+    }
+  }
+  .tools .effect {
+    transition: color 0.2s;
+  }
+  .tools .effect[aria-current="step"] span:before {
+    content: "◆ ";
+  }
+  @media (max-height: 700px) and (max-width: 850px) {
+    .panel {
+      padding: 100px 0 8px;
+      gap: 4px;
+    }
+    .tools .effect {
+      padding: 7px 0;
+    }
+    .tools p {
+      font-size: 12px;
+      margin: 4px 0;
+    }
+    .lab h2 {
+      font-size: 28px;
+      margin: 4px 0;
+    }
+    .line {
+      padding: 4px 10px;
+    }
+    .viewer {
+      max-width: 50vh;
+    }
+  }
+  @media (max-height: 520px) {
+    .panel {
+      display: grid;
+      grid-template-columns: 42% 55%;
+      gap: 3%;
+      padding-top: 68px;
+    }
+    .tools {
+      display: block;
+    }
+    .tools p,
+    .tools small {
+      display: none;
+    }
+    .lab h2 {
+      font-size: 24px;
+      margin: 0;
+    }
+    .tools .effect {
+      padding: 6px 0;
+    }
+    .viewer {
+      max-width: 68vh;
+    }
+  }
+  @media print {
+    .lab {
+      display: none;
+    }
+  }
+</style>
